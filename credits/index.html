@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Corvo credits</title>
+  <meta name="robots" content="noindex" />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="icon" href="../corvo-mark.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../style.css" />
+  <script>try{var t=localStorage.getItem("corvo.theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  <style>
+    .paid { min-height: 100vh; display: grid; place-items: center; text-align: center; padding: 2rem; }
+    .paid h1 { font-size: clamp(2rem, 6vw, 3.4rem); margin: 0.6rem 0; }
+    .paid p { max-width: 32rem; margin: 0 auto 1.6rem; }
+    .paid img { width: 64px; height: 64px; }
+  </style>
+</head>
+<!-- Where Stripe sends people after paying for Corvo credits (cloud/src/index.ts). -->
+<body>
+  <main class="paid">
+    <div>
+      <img src="../corvo-mark.svg" alt="" />
+      <h1 id="title">Payment done</h1>
+      <p id="text">Go back to Corvo: the Nova tab shows your credits within a few seconds, and Nova switches to Claude by itself. You can close this tab.</p>
+      <a class="btn btn-primary" href="../">corvodesktop.com</a>
+    </div>
+  </main>
+  <script>
+    if (new URLSearchParams(location.search).get("paid") === "0") {
+      document.getElementById("title").textContent = "No payment made";
+      document.getElementById("text").textContent = "Nothing was charged. You can try again from Corvo's Nova tab any time.";
+    }
+  </script>
+</body>
+</html>

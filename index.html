@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en" class="js-off">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Corvo Desktop: a voice assistant and a smarter top bar for Windows</title>
+  <meta name="description" content="Corvo puts a small bar at the top of your Windows screen. Hold a key, say what you need, and Nova opens apps, moves windows, runs your own voice routines, answers questions with Claude, ChatGPT, Gemini, Groq or a local AI, and remembers what matters to you. Free, also on the Microsoft Store." />
+  <link rel="canonical" href="https://corvodesktop.com/" />
+  <meta name="theme-color" content="#E8EBF1" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0E131F" media="(prefers-color-scheme: dark)" />
+  <meta name="color-scheme" content="light dark" />
+  <meta property="og:title" content="Corvo for Windows" />
+  <meta property="og:description" content="Hold a key, say what you need. Nova does it." />
+  <meta property="og:image" content="img/og.png" />
+  <link rel="icon" href="corvo-mark.svg" type="image/svg+xml" />
+  <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="style.css" />
+  <!-- The theme picked last time, before anything is drawn (no flash of the other one). -->
+  <script>document.documentElement.classList.replace("js-off","js");try{var t=localStorage.getItem("corvo.theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"Corvo","alternateName":"Corvo Desktop","operatingSystem":"Windows 10, Windows 11","applicationCategory":"UtilitiesApplication","description":"Corvo puts a small bar at the top of your Windows screen. Hold a key, say what you need, and Nova opens apps, moves windows, runs your own voice routines, answers questions with Claude, ChatGPT, Gemini, Groq or a local AI, and remembers what matters to you. Free, also on the Microsoft Store.","url":"https://corvodesktop.com/","downloadUrl":["https://apps.microsoft.com/detail/9N9PFQ05NC8F","https://github.com/corvodesktop/corvo-releases/releases/latest"],"sameAs":["https://apps.microsoft.com/detail/9N9PFQ05NC8F"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is Corvo?","acceptedAnswer":{"@type":"Answer","text":"Corvo (also called Corvo Desktop) is a free Windows app that adds a small bar to the top of your screen, with a voice assistant called Nova. Hold a key and say what you need: Nova opens apps, arranges windows, runs your own routines, answers questions and remembers what you tell it."}},{"@type":"Question","name":"Is Corvo really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. No ads, no account, no trial. You only pay if you choose a paid AI (Claude or ChatGPT) with your own key. The local AI and the free tiers of Gemini and Groq cost nothing."}},{"@type":"Question","name":"Is Corvo on the Microsoft Store?","acceptedAnswer":{"@type":"Answer","text":"Yes. Search for Corvo in the Microsoft Store, or open Corvo's Store page. You can also download it from this site."}},{"@type":"Question","name":"Which AI does Nova use?","acceptedAnswer":{"@type":"Answer","text":"You pick: Claude, ChatGPT, Gemini, Groq, or Ollama running on your own PC. Switch any time in Corvo's Nova tab. Everyday commands like opening apps, moving windows and setting timers don't need an AI at all, so they happen right away."}},{"@type":"Question","name":"Can I make my own voice commands?","acceptedAnswer":{"@type":"Answer","text":"Yes, with Protocols. Say “When I say stream mode, open OBS, Discord and Spotify”, and from then on “stream mode” runs every step. A protocol can also run by itself at a set time, every day or on weekdays."}},{"@type":"Question","name":"Does Nova remember things?","acceptedAnswer":{"@type":"Answer","text":"Yes. Tell it “remember my brother's name is Ali” and ask later. Memories stay on your PC, encrypted with your Windows account, and you can see and delete every one."}},{"@type":"Question","name":"What does my PC need?","acceptedAnswer":{"@type":"Answer","text":"Windows 10 or 11 and a microphone. An NVIDIA graphics card makes Nova's hearing and its local AI much faster, but Corvo works without one."}},{"@type":"Question","name":"Can I change the talk key?","acceptedAnswer":{"@type":"Answer","text":"Yes, in Corvo's Nova tab. It's Left Ctrl at first: hold it, talk, let go. Shortcuts like Ctrl+C keep working as before."}},{"@type":"Question","name":"Will it slow down my games?","acceptedAnswer":{"@type":"Answer","text":"No. When a game is in front, Corvo pauses its wallpaper, hides its widgets and hands the graphics card's memory back to the game."}},{"@type":"Question","name":"Do I need an app on my phone for Transfer?","acceptedAnswer":{"@type":"Answer","text":"No. Scan the code and Transfer opens in your phone's browser. You can add it to your home screen if you use it a lot."}},{"@type":"Question","name":"Which languages does Nova understand?","acceptedAnswer":{"@type":"Answer","text":"English, Hindi, Spanish, French and Chinese. Pick yours in the Nova tab."}}]}]}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the page</a>
+
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="brand" href="./" aria-label="Corvo, home">
+        <img src="corvo-mark.svg" alt="" width="36" height="36" />
+        <span>Corvo</span>
+      </a>
+      <nav aria-label="Main">
+        <a href="#does">What it does</a>
+        <a href="#transfer">Transfer</a>
+        <a href="#private">Privacy</a>
+        <a href="#faq">Questions</a>
+      </nav>
+      <button class="theme" id="theme" type="button" aria-label="Switch to dark mode">
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" /></svg>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6Z" /></svg>
+      </button>
+      <a class="btn btn-primary small" href="#download">Download</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- The hero is a desktop: Corvo's bar at the top, and the crow perched on Nova's box
+         (like the little robot on Corvo's corner chat). -->
+    <!-- The hero is Corvo on a desktop: the notch at the top, the glass dock on the right,
+         the side chat with the crow on it. Typing in the chat makes the notch answer. -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-head">
+        <h1 id="hero-title"><span class="line"><span>Say it.</span></span> <span class="line"><span>Your PC does it.</span></span></h1>
+        <div class="hero-side">
+          <p class="lede">Corvo puts a small bar at the top of your Windows screen. Hold a key, say what you need, and Nova opens apps, moves windows, answers questions and remembers what matters to you.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#download">Download for Windows</a>
+            <span class="cta-note">Free for Windows 10 and 11. No account.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <div class="screen" role="group" aria-label="Corvo on a Windows desktop. Try Nova in the chat at the bottom.">
+          <div class="wall" aria-hidden="true"><span class="planet"></span></div>
+          <div class="pill-dock">
+          <div class="pill" id="pill" data-state="idle">
+            <span class="pill-eye" aria-hidden="true"></span>
+            <span class="pill-name">Nova</span>
+            <span class="pill-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="pill-clock" id="clock"></span>
+            <span class="pill-timer" id="pill-timer" hidden></span>
+            <div class="pill-say" id="pill-say" aria-live="polite">
+              <div class="pill-say-in">
+                <p class="pill-heard" id="pill-heard"></p>
+                <p class="pill-reply" id="pill-reply"></p>
+              </div>
+            </div>
+          </div>
+            </div>
+          <div class="dock" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><span></span></div>
+          <form class="try" id="try" autocomplete="off">
+          <svg class="crow" id="crow" viewBox="80 240 880 784" aria-hidden="true" focusable="false">
+            <defs>
+              <filter id="eyeglow" x="-1" y="-2" width="3" height="5">
+                <feGaussianBlur stdDeviation="14" result="b" />
+                <feMerge><feMergeNode in="b" /><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+              </filter>
+            </defs>
+            <g class="crow-head">
+              <path class="crow-body" d="M 96 1024 C 130 870 210 770 296 712 C 286 640 288 570 302 500 L 210 410 L 318 420 L 262 314 L 368 366 L 352 262 C 420 300 470 270 548 268 C 636 266 694 306 718 366 C 800 382 880 430 936 494 C 942 502 936 510 926 510 C 850 508 784 522 722 548 C 704 604 668 642 628 664 C 712 730 830 830 900 1024 Z" />
+              <path class="crow-line" d="M 318 760 C 400 820 470 920 500 1024" />
+              <path class="crow-line" d="M 726 458 C 790 466 850 482 904 500" />
+              <g class="crow-eye" transform="rotate(-9 592 404)" filter="url(#eyeglow)">
+                <rect x="532" y="386" width="124" height="36" rx="18" />
+              </g>
+              <circle class="crow-glint" cx="628" cy="398" r="7" />
+            </g>
+          </svg>
+            <label for="try-input">Ask Nova</label>
+            <div class="try-row">
+              <button type="button" class="talk" id="talk" aria-describedby="talk-tip">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></svg>
+                <span class="sr">Hold to talk</span>
+              </button>
+              <input id="try-input" name="say" type="text" placeholder="Try: what's 17 times 23?" maxlength="140" />
+              <button class="btn send" type="submit">Ask</button>
+            </div>
+          </form>
+          <div class="taskbar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <p class="talk-tip" id="talk-tip">Type in the chat, or hold the mic like Corvo's talk key. Nova answers in the bar at the top.</p>
+        <div class="chips" role="group" aria-label="Things to try">
+          <button type="button" class="chip">What's 17 times 23?</button>
+          <button type="button" class="chip">Set a timer for 5 minutes</button>
+          <button type="button" class="chip">Remember my exam is on Friday</button>
+          <button type="button" class="chip">When is my exam?</button>
+          <button type="button" class="chip">What time is it in Tokyo?</button>
+          <button type="button" class="chip">Close Calculator and Notepad</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="band does" id="does" aria-labelledby="does-title">
+      <div class="wrap">
+        <h2 id="does-title">What Corvo does</h2>
+        <ul class="features" role="list">
+          <li class="feature">
+            <div class="feature-text">
+              <h3>Talk to your PC</h3>
+              <p>Hold your talk key and speak. Nova hears you on your own PC and does it right away: opens and closes apps, snaps windows side by side, sets timers, plays music, answers questions.</p>
+              <ul class="says" aria-label="You can say">
+                <li>“Put Spotify on the left and Discord on the right”</li>
+                <li>“Close Calculator and Notepad”</li>
+                <li>“Who won the last F1 race?”</li>
+              </ul>
+            </div>
+            <figure class="shot" data-need="nova-pill.png">
+              <div class="mock m-talk" aria-hidden="true">
+                <div class="m-notch"><i class="m-dot"></i><span class="m-wave"><i></i><i></i><i></i><i></i><i></i></span><span class="m-said">“Spotify left, Discord right”</span><span class="m-done">Done.</span></div>
+                <div class="m-win m-left"><b>Spotify</b><span class="m-lines"><i></i><i></i><i></i></span></div>
+                <div class="m-win m-right"><b>Discord</b><span class="m-lines"><i></i><i></i><i></i><i></i></span></div>
+              </div>
+              <figcaption class="sr">Nova putting Spotify on the left and Discord on the right</figcaption>
+            </figure>
+          </li>
+          <li class="feature">
+            <div class="feature-text">
+              <h3>Protocols, like Jarvis <span class="new-tag">New</span></h3>
+              <p>Teach Nova a routine once: “When I say stream mode, open OBS, Discord and Spotify and play my gaming playlist.” From then on, two words and it does every step, then tells you it's done. Give one a time and it runs by itself, every day or on weekdays, and waits while you're in a game.</p>
+              <ul class="says" aria-label="You can say">
+                <li>“When I say good night, mute the PC and set a 30 minute timer”</li>
+                <li>“Stream mode”</li>
+                <li>“Run good night every day at 11 pm”</li>
+              </ul>
+            </div>
+            <figure class="shot">
+              <div class="mock m-proto" aria-hidden="true">
+                <div class="m-heard">“Stream mode”</div>
+                <div class="m-card">
+                  <div class="m-ptitle"><small>Protocol</small><b>Stream mode</b></div>
+                  <ol>
+                    <li><i></i>Open OBS and Discord</li>
+                    <li><i></i>Open Spotify</li>
+                    <li><i></i>Play “Gaming” playlist</li>
+                  </ol>
+                </div>
+                <div class="m-reply">All set, sir. You're ready to stream.</div>
+              </div>
+              <figcaption class="sr">Saying "stream mode" and Nova ticking off each step of the protocol</figcaption>
+            </figure>
+          </li>
+          <li class="feature">
+            <div class="feature-text">
+              <h3>Shows you how, step by step</h3>
+              <p>Ask how to do something and a little robot points at every button on your actual screen. Say “do it for me” and it clicks them itself.</p>
+              <ul class="says" aria-label="You can say">
+                <li>“Show me how to turn on dark mode in Discord”</li>
+                <li>“Show me how to open Notepad”</li>
+              </ul>
+            </div>
+            <figure class="shot" data-need="robot.png">
+              <div class="mock m-guide" aria-hidden="true">
+                <div class="m-app">
+                  <div class="m-side"><i></i><i class="on"></i><i></i><i></i></div>
+                  <div class="m-body">
+                    <b>Appearance</b>
+                    <div class="m-row"><span>Dark mode</span><span class="m-switch"><i></i><span class="m-ping"></span></span></div>
+                    <div class="m-row dim"><span>Font size</span><span class="m-slider"></span></div>
+                  </div>
+                </div>
+                <div class="m-bubble">Click this switch</div>
+                <svg class="m-bot" viewBox="0 0 64 64"><rect x="15" y="14" width="34" height="24" rx="9" /><rect class="m-face" x="19" y="18" width="26" height="16" rx="6" /><rect class="m-eye" x="24" y="23" width="5" height="7" rx="2.5" /><rect class="m-eye" x="35" y="23" width="5" height="7" rx="2.5" /><rect x="21" y="40" width="22" height="14" rx="6" /></svg>
+              </div>
+              <figcaption class="sr">The robot pointing at the dark mode switch, then flipping it</figcaption>
+            </figure>
+          </li>
+          <li class="feature">
+            <div class="feature-text">
+              <h3>Remembers what you tell it</h3>
+              <p>“Remember my brother's name is Ali.” Later: “What's my brother's name?” Memories stay on your PC, locked to your Windows account, and you can see and delete every one.</p>
+              <ul class="says" aria-label="You can say">
+                <li>“What do you remember about me?”</li>
+                <li>“Forget that”</li>
+              </ul>
+            </div>
+            <figure class="shot" data-need="memory.png">
+              <div class="mock m-memory" aria-hidden="true">
+                <div class="m-card">
+                  <b>What Nova remembers</b>
+                  <ul>
+                    <li><i></i>My brother's name is Ali</li>
+                    <li><i></i>My exam is on Friday</li>
+                    <li><i></i>I like lo-fi when I study</li>
+                    <li class="m-gone"><i></i>Wake me at 7</li>
+                  </ul>
+                  <span class="m-lock">Locked to your Windows account</span>
+                </div>
+              </div>
+              <figcaption class="sr">Nova's memory list filling up, and one memory being forgotten</figcaption>
+            </figure>
+          </li>
+          <li class="feature">
+            <div class="feature-text">
+              <h3>Reads your screen when you ask</h3>
+              <p>“What did I miss in Discord?” gets a short summary, without even opening Discord. Highlight anything confusing and ask what it means. Error pop-ups come with an offer to explain them.</p>
+            </div>
+            <figure class="shot" data-need="catch-up.png">
+              <div class="mock m-catch" aria-hidden="true">
+                <div class="m-card">
+                  <div class="m-head"><span class="m-badge">12</span><b>While you were away</b></div>
+                  <p><i>#general</i> Ali found the game you wanted, it's on sale till Sunday.</p>
+                  <p><i>#study</i> Sara shared the notes for Friday's exam.</p>
+                  <p><i>Mia</i> asked if you're coming tonight.</p>
+                  <span class="m-typing"><i></i><i></i><i></i></span>
+                </div>
+              </div>
+              <figcaption class="sr">A short summary of what you missed in Discord</figcaption>
+            </figure>
+          </li>
+          <li class="feature">
+            <div class="feature-text">
+              <h3>A bar that's actually useful</h3>
+              <p>Your music with lyrics, the time, and how hard your PC is working, all in a small bar at the top. Click it open for your apps and calendar. Add live wallpapers, a desktop sidebar and widgets if you like. It all steps aside when you start a game.</p>
+            </div>
+            <figure class="shot" data-need="bar.png">
+              <div class="mock m-bar" aria-hidden="true">
+                <div class="m-panel">
+                  <div class="m-music">
+                    <span class="m-art"></span>
+                    <span class="m-song"><b>Midnight Drive</b><small>Lo-fi radio</small><span class="m-prog"><i></i></span></span>
+                    <span class="m-eq"><i></i><i></i><i></i><i></i></span>
+                  </div>
+                  <div class="m-stats"><span><small>CPU</small><i style="--v:.34"></i></span><span><small>GPU</small><i style="--v:.52"></i></span><span><small>RAM</small><i style="--v:.61"></i></span></div>
+                  <div class="m-apps"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                  <div class="m-cal"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="today"></i><i></i><i></i><i></i></div>
+                </div>
+              </div>
+              <figcaption class="sr">Corvo's bar opened, with music, the calendar and how busy the PC is</figcaption>
+            </figure>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="band dark transfer" id="transfer" aria-labelledby="transfer-title">
+      <div class="wrap transfer-grid">
+        <div class="transfer-text">
+          <h2 id="transfer-title">Files to your phone, no cable</h2>
+          <p>Drop a file in Corvo's Transfer tab and scan the code with your phone. It works on iPhone and Android, on the same Wi-Fi or anywhere, even on mobile data, and there's nothing to install on the phone. Sending works the other way too.</p>
+          <p class="small-note">Anywhere: free, up to 1 GB a file. Only if your devices can't connect directly (often on mobile data) do files go through Corvo's relay: 25 MB a file, 100 MB a day. On the same Wi-Fi there's no limit.</p>
+          <p class="hint-line">Try it: drag a file onto the phone, or tap it.</p>
+          <ul class="files" id="files" role="list" aria-label="Files on this PC">
+            <li><button class="file" data-name="holiday.jpg" data-kind="photo">holiday.jpg</button></li>
+            <li><button class="file" data-name="essay.pdf" data-kind="doc">essay.pdf</button></li>
+            <li><button class="file" data-name="beat.mp3" data-kind="audio">beat.mp3</button></li>
+          </ul>
+        </div>
+        <div class="phone" id="phone" aria-label="Your phone">
+          <div class="phone-notch" aria-hidden="true"></div>
+          <p class="phone-title">Corvo Transfer</p>
+          <p class="phone-empty" id="phone-empty">Waiting for files from your PC</p>
+          <ul class="phone-list" id="phone-list" role="list" aria-live="polite"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="band alt private" id="private" aria-labelledby="private-title">
+      <div class="wrap private-grid">
+        <h2 id="private-title">Yours stays yours</h2>
+        <ul class="facts" role="list">
+          <li><strong>Your voice is turned into text on your PC.</strong> Nova's hearing runs locally; recordings never leave it.</li>
+          <li><strong>The AI can run on your PC too.</strong> Pick the free local one and your questions stay home. Or use your own Gemini, Groq, Claude or ChatGPT key.</li>
+          <li><strong>No account, no ads, no tracking.</strong> Corvo doesn't collect analytics, and never will show ads.</li>
+          <li><strong>Memories and keys are encrypted</strong> with your Windows account, so a copied file shows only scrambled text.</li>
+        </ul>
+        <p class="more"><a href="privacy.html">Read the full privacy policy</a></p>
+      </div>
+    </section>
+
+    <section class="band dark download" id="download" aria-labelledby="download-title">
+      <div class="wrap download-grid">
+        <div>
+          <h2 id="download-title">Get Corvo</h2>
+          <p class="version" id="version">Free, for Windows 10 and 11. It updates itself after that.</p>
+          <div class="get-row">
+            <a class="btn btn-primary big" id="get" href="https://github.com/corvodesktop/corvo-releases/releases/latest/download/corvo-setup.exe">Download Corvo</a>
+            <a class="btn btn-store big" href="https://apps.microsoft.com/detail/9N9PFQ05NC8F">Get it on Microsoft Store</a>
+          </div>
+          <p class="small-print"><a href="https://github.com/corvodesktop/corvo-releases/releases">All versions and what changed</a></p>
+        </div>
+        <div>
+          <h3>Installing it</h3>
+          <ol class="steps">
+            <li>Open the file you downloaded. (From the Microsoft Store, just click Get and skip the next step.)</li>
+            <li>If Windows says “Windows protected your PC”, click <b>More info</b>, then <b>Run anyway</b>. Corvo is new and not signed yet, so Windows doesn't know it.</li>
+            <li>Corvo appears at the top of your screen. Hold <kbd>Left Ctrl</kbd> and say hi to Nova.</li>
+          </ol>
+          <p class="small-print">On a work or school PC, security software may flag Corvo because it reads the screen and listens for a key, as an assistant has to. Ask your IT team first.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band faq" id="faq" aria-labelledby="faq-title">
+      <div class="wrap faq-wrap">
+        <h2 id="faq-title">Questions</h2>
+        <!-- Keep these answers word for word in sync with the FAQPage data in <head>. -->
+        <details>
+          <summary>What is Corvo?</summary>
+          <p>Corvo (also called Corvo Desktop) is a free Windows app that adds a small bar to the top of your screen, with a voice assistant called Nova. Hold a key and say what you need: Nova opens apps, arranges windows, runs your own routines, answers questions and remembers what you tell it.</p>
+        </details>
+        <details>
+          <summary>Is Corvo really free?</summary>
+          <p>Yes. No ads, no account, no trial. You only pay if you choose a paid AI (Claude or ChatGPT) with your own key. The local AI and the free tiers of Gemini and Groq cost nothing.</p>
+        </details>
+        <details>
+          <summary>Is Corvo on the Microsoft Store?</summary>
+          <p>Yes. Search for Corvo in the Microsoft Store, or <a href="https://apps.microsoft.com/detail/9N9PFQ05NC8F">open Corvo's Store page</a>. You can also download it from this site.</p>
+        </details>
+        <details>
+          <summary>Which AI does Nova use?</summary>
+          <p>You pick: Claude, ChatGPT, Gemini, Groq, or Ollama running on your own PC. Switch any time in Corvo's Nova tab. Everyday commands like opening apps, moving windows and setting timers don't need an AI at all, so they happen right away.</p>
+        </details>
+        <details>
+          <summary>Can I make my own voice commands?</summary>
+          <p>Yes, with Protocols. Say “When I say stream mode, open OBS, Discord and Spotify”, and from then on “stream mode” runs every step. A protocol can also run by itself at a set time, every day or on weekdays.</p>
+        </details>
+        <details>
+          <summary>Does Nova remember things?</summary>
+          <p>Yes. Tell it “remember my brother's name is Ali” and ask later. Memories stay on your PC, encrypted with your Windows account, and you can see and delete every one.</p>
+        </details>
+        <details>
+          <summary>What does my PC need?</summary>
+          <p>Windows 10 or 11 and a microphone. An NVIDIA graphics card makes Nova's hearing and its local AI much faster, but Corvo works without one.</p>
+        </details>
+        <details>
+          <summary>Can I change the talk key?</summary>
+          <p>Yes, in Corvo's Nova tab. It's Left Ctrl at first: hold it, talk, let go. Shortcuts like Ctrl+C keep working as before.</p>
+        </details>
+        <details>
+          <summary>Will it slow down my games?</summary>
+          <p>No. When a game is in front, Corvo pauses its wallpaper, hides its widgets and hands the graphics card's memory back to the game.</p>
+        </details>
+        <details>
+          <summary>Do I need an app on my phone for Transfer?</summary>
+          <p>No. Scan the code and Transfer opens in your phone's browser. You can add it to your home screen if you use it a lot.</p>
+        </details>
+        <details>
+          <summary>Which languages does Nova understand?</summary>
+          <p>English, Hindi, Spanish, French and Chinese. Pick yours in the Nova tab.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <a class="brand" href="./"><img src="corvo-mark.svg" alt="" width="28" height="28" /><span>Corvo</span></a>
+      <nav aria-label="More">
+        <a href="privacy.html">Privacy</a>
+        <a href="transfer/">Transfer</a>
+        <a href="https://github.com/corvodesktop/corvo-releases/releases">Versions</a>
+      </nav>
+      <p>Made for Windows, by one person and a crow.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/nova.js"></script>
+  <script type="module" src="js/theme.js"></script>
+  <script type="module" src="js/site.js"></script>
+</body>
+</html>
