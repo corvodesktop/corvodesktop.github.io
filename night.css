@@ -1,0 +1,1030 @@
+/* Night Crow: the home page's look, on top of style.css.
+   Ink black (60%), slate (30%), the logo's ember (10%). The crow's cyan eye only for
+   "alive" things: Nova listening, focus, the cipher trail's odd glint.
+   One display face (Bricolage, condensed, upper case) and a mono for anything that
+   decodes. No italic serif anywhere here. html.lite turns the costly effects off. */
+
+html.night {
+  --n-ink: #06070c;
+  --n-ink-2: #0b0d15;
+  --n-slate: #11141e;
+  --n-line: rgba(255, 255, 255, 0.08);
+  --n-ember: #ff6a2b;
+  --n-ember-2: #ff8a4a;
+  --n-eye: #3cf2de;
+  --n-text: #eceef5;
+  --n-muted: #8d95a8;
+  --n-mono: "Cascadia Mono", "Cascadia Code", Consolas, ui-monospace, "SFMono-Regular", monospace;
+  --n-display: "Bricolage", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  --bg: var(--n-ink);
+  --bg-2: var(--n-ink-2);
+  --surface: var(--n-slate);
+  --line: #1d2230;
+  --text: var(--n-text);
+  --muted: var(--n-muted);
+  --band: #090b11;
+  --band-2: var(--n-slate);
+  --band-line: #232838;
+  --band-text: var(--n-text);
+  --band-muted: var(--n-muted);
+  --accent: var(--n-ember);
+  --primary: var(--n-ember);
+  --primary-hover: var(--n-ember-2);
+  --on-primary: #0b0b0b;
+  --eye: var(--n-eye);
+  background: var(--n-ink);
+  color-scheme: dark;
+}
+html.night body {
+  background: var(--n-ink);
+  color: var(--n-text);
+}
+/* A faint blueprint grid that fades out down the page. */
+html.night body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 70% 10%, #000 0%, transparent 75%);
+  mask-image: radial-gradient(ellipse 80% 70% at 70% 10%, #000 0%, transparent 75%);
+}
+html.night main,
+html.night .foot {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- type ---------- */
+html.night h1,
+html.night h2 {
+  font-family: var(--n-display);
+  font-stretch: 75%;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.005em;
+  line-height: 0.95;
+  font-variation-settings: normal;
+}
+html.night h1 em,
+html.night h2 em {
+  font-family: inherit;
+  font-style: normal;
+  font-weight: inherit;
+  font-stretch: inherit;
+  font-size: inherit;
+  letter-spacing: inherit;
+  color: var(--n-ember);
+}
+html.night h3 {
+  font-family: var(--n-display);
+  letter-spacing: -0.01em;
+}
+
+/* ---------- buttons: squared, mono, and they decode on hover ---------- */
+html.night .btn {
+  border-radius: 10px;
+  font-family: var(--n-mono);
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: transform 0.18s var(--spring), box-shadow 0.25s, background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+html.night .btn-primary,
+html.night .n-btn-ember {
+  background: var(--n-ember);
+  color: #0b0b0b;
+  border: 1px solid var(--n-ember-2);
+  box-shadow: 0 0 0 0 rgba(255, 106, 43, 0), 0 14px 34px -16px rgba(255, 106, 43, 0.75);
+}
+html.night .btn-primary:hover,
+html.night .n-btn-ember:hover {
+  background: var(--n-ember-2);
+  color: #0b0b0b;
+  box-shadow: 0 0 0 4px rgba(255, 106, 43, 0.18), 0 18px 40px -14px rgba(255, 106, 43, 0.9);
+  transform: translateY(-2px);
+}
+html.night .n-btn-line,
+html.night .btn-ghost {
+  background: transparent;
+  color: var(--n-text);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+html.night .n-btn-line:hover,
+html.night .btn-ghost:hover {
+  border-color: var(--n-eye);
+  color: var(--n-eye);
+  transform: translateY(-2px);
+}
+html.night .btn-tag {
+  font-family: var(--n-mono);
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.22);
+  color: inherit;
+}
+.dec {
+  font-variant-ligatures: none;
+}
+
+/* ---------- header: a full-width strip, not a floating pill ---------- */
+html.night .top .top-row {
+  width: 100%;
+  max-width: none;
+  border-radius: 0;
+  padding: 0.55rem clamp(1rem, 3vw, 2.25rem);
+  justify-content: space-between;
+  background: rgba(6, 7, 12, 0.7);
+  box-shadow: inset 0 -1px 0 var(--n-line);
+}
+html.night .top.stuck .top-row {
+  background: rgba(6, 7, 12, 0.86);
+}
+html.night .top .brand {
+  font-family: var(--n-display);
+  font-stretch: 75%;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 1.2rem;
+  margin-right: 1.25rem;
+}
+html.night .top nav a,
+html.night .menu-sheet a {
+  font-family: var(--n-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+html.night .top nav a:hover {
+  color: var(--n-eye);
+}
+html.night .top .top-row .btn-primary,
+html.night .top.stuck .top-row .btn-primary {
+  background: var(--n-ember);
+  color: #0b0b0b;
+  border-radius: 8px;
+}
+
+/* The sound switch: four bars that dance while the music plays. */
+.snd {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 2.15rem;
+  padding: 0 0.75rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--n-muted);
+  font: 600 0.72rem var(--n-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+}
+.snd:hover {
+  color: var(--n-text);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+.snd[aria-pressed="true"] {
+  color: var(--n-eye);
+  border-color: rgba(60, 242, 222, 0.45);
+}
+.snd-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+}
+.snd-bars i {
+  width: 2px;
+  height: 3px;
+  background: currentColor;
+  border-radius: 1px;
+}
+.snd[aria-pressed="true"] .snd-bars i {
+  animation: snd 0.9s ease-in-out infinite alternate;
+}
+.snd[aria-pressed="true"] .snd-bars i:nth-child(2) { animation-delay: -0.3s; }
+.snd[aria-pressed="true"] .snd-bars i:nth-child(3) { animation-delay: -0.55s; }
+.snd[aria-pressed="true"] .snd-bars i:nth-child(4) { animation-delay: -0.15s; }
+@keyframes snd {
+  from { height: 3px; }
+  to { height: 12px; }
+}
+@media (max-width: 560px) {
+  .snd-txt { display: none; }
+}
+
+/* ---------- the hero ---------- */
+.n-hero {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(3rem, 8vw, 6.5rem) 0 clamp(3rem, 7vw, 5.5rem);
+  isolation: isolate;
+}
+.n-glow {
+  position: absolute;
+  inset: -20% -10% auto auto;
+  width: 70vw;
+  height: 70vw;
+  max-width: 980px;
+  max-height: 980px;
+  z-index: -1;
+  background:
+    radial-gradient(closest-side, rgba(255, 106, 43, 0.22), rgba(255, 106, 43, 0.06) 55%, transparent 72%);
+  filter: blur(10px);
+  pointer-events: none;
+}
+.n-hero::after {
+  /* the horizon: one thin ember line under the hero */
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 106, 43, 0.55), transparent);
+}
+.n-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 4rem);
+}
+.n-status {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 1.4rem;
+  font: 500 0.78rem var(--n-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--n-muted);
+}
+.n-status .n-led {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--n-eye);
+  box-shadow: 0 0 10px var(--n-eye);
+  animation: led 2.4s ease-in-out infinite;
+}
+.n-status b {
+  color: var(--n-text);
+  font-weight: 600;
+}
+@keyframes led {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.n-hero h1 {
+  margin: 0;
+  font-size: clamp(3.4rem, 9.2vw, 8.4rem);
+  line-height: 0.86;
+}
+.n-hero h1 > span {
+  display: block;
+}
+.n-hero h1 .n-l2 {
+  color: var(--n-ember);
+  text-shadow: 0 0 46px rgba(255, 106, 43, 0.35);
+}
+.n-hero .lede {
+  max-width: 34rem;
+  margin: 1.6rem 0 0;
+  font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+  line-height: 1.6;
+  color: #b9bfcd;
+}
+.n-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+.n-cta .btn {
+  min-height: 3.1rem;
+  padding: 0 1.25rem;
+}
+.n-cta .btn svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.n-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.6rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.n-meta li {
+  padding: 0.3rem 0.6rem;
+  border: 1px solid var(--n-line);
+  border-radius: 6px;
+  font: 500 0.72rem var(--n-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--n-muted);
+}
+.n-meta li::before {
+  content: "> ";
+  color: var(--n-ember);
+}
+
+/* The stage: Nova's orb (3D points), the crow perched on the notch in front of it. */
+.n-stage {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  width: 100%;
+  max-width: 560px;
+  justify-self: center;
+  perspective: 900px;
+}
+.n-orb {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.n-orb-lite {
+  display: none;
+  position: absolute;
+  inset: 14%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 38% 34%, rgba(60, 242, 222, 0.35), transparent 42%),
+    radial-gradient(circle at 60% 62%, rgba(255, 106, 43, 0.35), transparent 55%),
+    radial-gradient(circle, #121624, #07080d 70%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+.n-rig {
+  position: absolute;
+  left: 50%;
+  bottom: 9%;
+  width: 92%;
+  transform: translateX(-50%) rotateX(calc(var(--rx, 0) * 1deg + 8deg)) rotateY(calc(var(--ry, 0) * 1deg));
+  transform-style: preserve-3d;
+  transition: transform 0.25s ease-out;
+}
+.n-crow {
+  display: block;
+  width: 46%;
+  margin: 0 0 -12% 4%;
+  transform: translateZ(-20px);
+  filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.6));
+}
+.n-crow .n-crow-eye {
+  transition: transform 0.15s ease-out;
+}
+.n-crow.blink .n-crow-eye rect {
+  animation: blink 0.18s ease-in-out;
+}
+@keyframes blink {
+  50% { transform: scaleY(0.1); }
+}
+.n-notch {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 3.6rem;
+  padding: 0.6rem 1rem 0.6rem 0.8rem;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #151926, #0a0c13);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    0 30px 60px -20px rgba(0, 0, 0, 0.8),
+    0 0 0 1px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transform: translateZ(30px);
+}
+.n-notch .n-dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--n-muted);
+  transition: background 0.3s, box-shadow 0.3s;
+}
+.n-notch.listening .n-dot {
+  background: var(--n-eye);
+  box-shadow: 0 0 12px var(--n-eye);
+}
+.n-notch.done .n-dot {
+  background: var(--n-ember);
+  box-shadow: 0 0 12px var(--n-ember);
+}
+.n-said {
+  flex: 1;
+  min-width: 0;
+  font: 500 0.95rem/1.35 var(--n-mono);
+  color: var(--n-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.n-notch.done .n-said {
+  color: var(--n-ember-2);
+}
+.n-wave {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 22px;
+}
+.n-wave i {
+  width: 3px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--n-eye);
+  opacity: 0.4;
+}
+.n-notch.listening .n-wave i {
+  opacity: 1;
+  animation: wave 0.7s ease-in-out infinite alternate;
+}
+.n-notch.listening .n-wave i:nth-child(2) { animation-delay: -0.2s; }
+.n-notch.listening .n-wave i:nth-child(3) { animation-delay: -0.45s; }
+.n-notch.listening .n-wave i:nth-child(4) { animation-delay: -0.1s; }
+.n-notch.listening .n-wave i:nth-child(5) { animation-delay: -0.35s; }
+@keyframes wave {
+  from { height: 4px; }
+  to { height: 22px; }
+}
+.n-hold {
+  position: absolute;
+  top: 7%;
+  right: 4%;
+  font: 500 0.7rem var(--n-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--n-muted);
+}
+.n-hold kbd {
+  display: inline-block;
+  margin-right: 0.35rem;
+  padding: 0.15rem 0.45rem;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-bottom-width: 3px;
+  border-radius: 6px;
+  font: inherit;
+  color: var(--n-text);
+}
+.n-notch.listening ~ .n-hold kbd,
+.n-stage.held .n-hold kbd {
+  border-bottom-width: 1px;
+  transform: translateY(2px);
+  border-color: var(--n-eye);
+  color: var(--n-eye);
+}
+
+@media (max-width: 900px) {
+  .n-hero-grid {
+    grid-template-columns: 1fr;
+  }
+  .n-stage {
+    max-width: 440px;
+  }
+}
+
+/* The cipher trail behind the pointer (drawn by night.js). */
+.n-cipher {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 50;
+  pointer-events: none;
+}
+
+/* ---------- sections ---------- */
+html.night .band {
+  position: relative;
+}
+html.night .band.dark,
+html.night .band.alt {
+  background: var(--n-ink-2);
+  border-top: 1px solid var(--n-line);
+}
+html.night .n-brains {
+  padding-top: clamp(3rem, 6vw, 5rem);
+}
+html.night .section-sub,
+html.night .ai-foot {
+  font-family: var(--n-mono);
+  font-size: 0.9rem;
+  letter-spacing: 0.02em;
+  color: var(--n-muted);
+}
+html.night .ai-pane {
+  background: linear-gradient(180deg, #10131d, #0a0c13);
+  border: 1px solid var(--n-line);
+}
+html.night .says li {
+  font-family: var(--n-mono);
+  font-size: 0.85rem;
+}
+html.night .new-tag {
+  font-family: var(--n-mono);
+  background: var(--n-ember);
+  color: #0b0b0b;
+}
+html.night details summary {
+  font-family: var(--n-display);
+}
+html.night .feature h3::before {
+  content: "// ";
+  font-family: var(--n-mono);
+  font-size: 0.7em;
+  color: var(--n-ember);
+  vertical-align: 0.12em;
+}
+
+/* Features rise in with a little skew, like they're coming in from a transmission. */
+html.night.js [data-reveal] {
+  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease), filter 0.7s var(--ease);
+}
+html.night.js [data-reveal]:not(.in) {
+  opacity: 0;
+  transform: translateY(26px) skewY(1.5deg);
+  filter: blur(6px);
+}
+
+/* ---------- every feature, explained (folded; there for search engines and the curious) ---------- */
+.n-explain {
+  margin: 3rem auto 0;
+  max-width: 54rem;
+  border: 1px solid var(--n-line);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.02);
+}
+.n-explain > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  cursor: pointer;
+  list-style: none;
+  font: 600 0.85rem var(--n-mono) !important;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--n-muted);
+}
+.n-explain > summary::-webkit-details-marker {
+  display: none;
+}
+.n-explain > summary::before {
+  content: ">_";
+  color: var(--n-ember);
+}
+.n-explain > summary::after {
+  content: "+";
+  margin-left: auto;
+  font-size: 1.2rem;
+  color: var(--n-text);
+}
+.n-explain[open] > summary::after {
+  content: "–";
+}
+.n-explain-body {
+  padding: 0 1.25rem 1.5rem;
+  color: #b9bfcd;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+.n-explain-body h3 {
+  margin: 2rem 0 0.4rem;
+  font-size: 1.15rem;
+  color: var(--n-text);
+}
+.n-explain-body h4 {
+  margin: 1.2rem 0 0.2rem;
+  font-size: 1rem;
+  color: var(--n-text);
+}
+.n-explain-body p {
+  margin: 0.4rem 0;
+}
+
+/* ---------- footer: the effects switch ---------- */
+.n-fx {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--n-line);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--n-muted);
+  font: 500 0.72rem var(--n-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.n-fx b {
+  color: var(--n-eye);
+  font-weight: 600;
+}
+
+/* ---------- lite: for slower PCs and phones. Off goes everything costly ---------- */
+html.lite *,
+html.lite *::before,
+html.lite *::after {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+html.lite body::before,
+html.lite .n-orb,
+html.lite .n-cipher,
+html.lite canvas.snow,
+html.lite .lights {
+  display: none !important;
+}
+html.lite .n-orb-lite {
+  display: block;
+}
+html.lite .n-glow,
+html.lite .n-crow,
+html.lite .eagle {
+  filter: none !important;
+}
+html.lite .n-rig {
+  transform: translateX(-50%);
+  transition: none;
+}
+html.lite .n-notch,
+html.lite .shot,
+html.lite .ai-card,
+html.lite .btn {
+  box-shadow: none !important;
+}
+html.lite.js [data-reveal]:not(.in) {
+  filter: none;
+  transform: translateY(14px);
+}
+html.lite .n-hero h1 .n-l2 {
+  text-shadow: none;
+}
+/* Endless loops stop; things that play once still play. */
+html.lite .n-status .n-led,
+html.lite .snd-bars i,
+html.lite .ai-wave i,
+html.lite .m-wave i,
+html.lite .m-vwave i,
+html.lite .m-eq i,
+html.lite .m-typing i {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .n-rig,
+  .n-crow .n-crow-eye {
+    transition: none;
+  }
+  .n-notch.listening .n-wave i,
+  .n-status .n-led {
+    animation: none;
+  }
+}
+
+
+/* ---------- no blue left over from the old sky theme ---------- */
+html.night .band.dark,
+html.night .band.dark.download {
+  background:
+    radial-gradient(60% 90% at 85% 0%, rgba(255, 106, 43, 0.12), transparent 70%),
+    var(--n-ink-2);
+}
+html.night .foot {
+  background: #050609;
+  border-top: 1px solid var(--n-line);
+}
+/* The Everything and Support pages: their hero glows ember and cyan, not green. */
+html.night .fx-hero {
+  background:
+    radial-gradient(900px 460px at 85% -10%, rgba(255, 106, 43, 0.14), transparent 70%),
+    radial-gradient(700px 380px at 0% 0%, rgba(60, 242, 222, 0.05), transparent 70%),
+    var(--n-ink);
+}
+html.night .fx-kicker,
+html.night .fx-num {
+  font-family: var(--n-mono);
+  letter-spacing: 0.1em;
+}
+html.night .fx-map a b {
+  font-family: var(--n-mono);
+}
+
+/* ---------- Let our users speak for us (js/reviews.js) ---------- */
+html.night .n-says {
+  border-top: 1px solid var(--n-line);
+  background: radial-gradient(70% 60% at 50% 0%, rgba(255, 106, 43, 0.1), transparent 70%);
+}
+.n-says-kicker {
+  margin: 0 0 0.6rem;
+  text-align: center;
+  font-family: var(--n-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--n-eye);
+}
+.n-says-score {
+  margin: 0.4rem 0 2.2rem;
+  text-align: center;
+  font-family: var(--n-mono);
+  font-size: 0.95rem;
+  opacity: 0.8;
+}
+.n-says-score b {
+  color: var(--n-ember);
+  font-size: 1.15rem;
+}
+.n-says-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.1rem;
+}
+.n-say {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  padding: 1.4rem 1.4rem 1.2rem;
+  border-radius: 18px;
+  border: 1px solid var(--n-line);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.015));
+  animation: n-say-in 0.7s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+  animation-delay: calc(var(--i, 0) * 90ms);
+  transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+}
+.n-say::before {
+  content: "”";
+  position: absolute;
+  top: -0.2rem;
+  right: 1rem;
+  font: 700 5rem/1 Georgia, serif;
+  color: var(--n-ember);
+  opacity: 0.14;
+  pointer-events: none;
+}
+.n-say:hover {
+  transform: translateY(-4px) rotate(-0.4deg);
+  border-color: rgba(255, 106, 43, 0.45);
+  box-shadow: 0 18px 40px -20px rgba(255, 106, 43, 0.5);
+}
+.n-say-stars {
+  color: #ffb547;
+  letter-spacing: 0.12em;
+  font-size: 1.05rem;
+  text-shadow: 0 0 12px rgba(255, 181, 71, 0.45);
+}
+.n-say-text {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.55;
+  flex: 1;
+}
+.n-say-who {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
+.n-say-who span:last-child {
+  opacity: 0.6;
+}
+.n-say-avatar {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--n-ember), #ffb547);
+  color: #1a0d05;
+  font-weight: 800;
+  font-size: 0.8rem;
+}
+.n-says-how {
+  margin: 2rem 0 0;
+  text-align: center;
+  font-size: 0.9rem;
+  opacity: 0.7;
+}
+@keyframes n-say-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+  }
+}
+html.lite .n-say {
+  animation: none;
+  transition: none;
+}
+html.lite .n-say:hover {
+  transform: none;
+  box-shadow: none;
+}
+.n-says .wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.n-says-grid {
+  width: 100%;
+}
+.n-says-kicker,
+.n-says-score,
+.n-says-how {
+  max-width: none;
+  margin-inline: auto;
+}
+
+/* ---------- /reviews/: every review at once, drifting (js/field.js) ---------- */
+.rv-hero {
+  text-align: center;
+}
+.rv-hero .wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.rv-hero .fx-lead {
+  margin-inline: auto;
+}
+.rv-score {
+  margin-top: 2rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.8rem 1.4rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 181, 71, 0.3);
+  background: rgba(255, 181, 71, 0.06);
+  font-family: var(--n-mono);
+}
+.rv-big {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--n-ember);
+  line-height: 1;
+}
+.rv-stars {
+  color: #ffb547;
+  letter-spacing: 0.12em;
+  font-size: 1.2rem;
+  text-shadow: 0 0 14px rgba(255, 181, 71, 0.5);
+}
+.rv-count {
+  font-size: 0.9rem;
+  opacity: 0.75;
+}
+.rv-space {
+  position: relative;
+  padding-block: clamp(2rem, 5vw, 3.5rem) clamp(2.5rem, 6vw, 4rem);
+  overflow: hidden;
+  border-top: 1px solid var(--n-line);
+  background:
+    radial-gradient(38rem 20rem at 50% 52%, rgba(255, 106, 43, 0.13), transparent 70%),
+    radial-gradient(60rem 30rem at 50% 50%, rgba(60, 242, 222, 0.04), transparent 70%);
+}
+/* The field: staggered columns, every other column set lower, so it reads as scattered */
+.rv-field {
+  list-style: none;
+  margin: 0 auto;
+  padding: 1rem clamp(1rem, 4vw, 2.5rem) 2.5rem;
+  max-width: 1400px;
+  /* Masonry: cards pack down the columns, so short and long ones leave no holes. */
+  columns: 290px;
+  column-gap: 1.4rem;
+}
+.rv-field[hidden] {
+  display: none;
+}
+.rv-field.few {
+  columns: auto;
+  display: flex;
+  gap: 1.4rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.rv-field.few .rv-cell {
+  width: min(400px, 100%);
+}
+.rv-cell {
+  break-inside: avoid;
+  margin-bottom: 1.4rem;
+  perspective: 900px;
+  animation: rv-in 0.8s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+  animation-delay: var(--in, 0ms);
+}
+.rv-cell .rv-card {
+  animation: rv-drift var(--dur, 8s) ease-in-out infinite;
+  animation-delay: var(--dly, 0s);
+}
+@keyframes rv-in {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.94);
+  }
+}
+@keyframes rv-drift {
+  0%,
+  100% {
+    translate: 0 0;
+    rotate: -0.5deg;
+  }
+  50% {
+    translate: 0 -10px;
+    rotate: 0.5deg;
+  }
+}
+/* Cards */
+.rv-card {
+  --rx: 0deg;
+  --ry: 0deg;
+  height: 100%;
+  border-color: color-mix(in oklab, var(--c, #ff6a2b) 28%, var(--n-line));
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 0.25s ease-out, border-color 0.3s, box-shadow 0.3s;
+  overflow: hidden;
+}
+.rv-card::before {
+  color: var(--c, var(--n-ember));
+}
+/* The glow that follows the mouse */
+.rv-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(260px circle at var(--gx, 50%) var(--gy, 50%), color-mix(in oklab, var(--c, #ff6a2b) 22%, transparent), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+.rv-card.lit::after {
+  opacity: 1;
+}
+.rv-card.lit,
+.rv-card:hover {
+  transform: rotateX(var(--rx)) rotateY(var(--ry)) translateZ(14px);
+  border-color: color-mix(in oklab, var(--c, #ff6a2b) 65%, transparent);
+  box-shadow: 0 26px 50px -24px color-mix(in oklab, var(--c, #ff6a2b) 80%, transparent);
+}
+.rv-card .n-say-avatar {
+  background: linear-gradient(135deg, var(--c, var(--n-ember)), #ffb547);
+}
+.rv-field.few .n-say-text {
+  font-size: 1.2rem;
+}
+.rv-empty {
+  margin: 0 auto;
+  max-width: 34em;
+  padding-inline: 1.2rem;
+  text-align: center;
+  opacity: 0.8;
+}
+.rv-cta {
+  padding-block: clamp(3rem, 7vw, 5rem);
+  text-align: center;
+  border-top: 1px solid var(--n-line);
+}
+.rv-cta .wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+.rv-cta p {
+  max-width: 34em;
+  margin: 0;
+  opacity: 0.85;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rv-cell,
+  .rv-cell .rv-card {
+    animation: none;
+  }
+}
