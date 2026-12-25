@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <!-- Signal orange, a touch lighter at the top left: flat, not a gradient show. -->
+    <radialGradient id="bg" cx="0.28" cy="0.2" r="0.95">
+      <stop offset="0" stop-color="#FF8A4A"/>
+      <stop offset="0.55" stop-color="#FF6A2B"/>
+      <stop offset="1" stop-color="#F0521C"/>
+    </radialGradient>
+    <filter id="glow" x="-1" y="-2" width="3" height="5">
+      <feGaussianBlur stdDeviation="14" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="tile"><rect x="0" y="0" width="1024" height="1024" rx="232"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#tile)">
+    <rect width="1024" height="1024" fill="url(#bg)"/>
+    <!-- A few faint scan lines: the futuristic touch, kept quiet. -->
+    <g stroke="#FFFFFF" stroke-opacity="0.07" stroke-width="6">
+      <line x1="0" y1="760" x2="1024" y2="760"/>
+      <line x1="0" y1="808" x2="1024" y2="808"/>
+      <line x1="0" y1="856" x2="1024" y2="856"/>
+    </g>
+
+    <!-- The crow: head in profile, facing right, a crest of three sharp feathers. -->
+    <path fill="#12151D" d="
+      M 96 1024
+      C 130 870 210 770 296 712
+      C 286 640 288 570 302 500
+      L 210 410
+      L 318 420
+      L 262 314
+      L 368 366
+      L 352 262
+      C 420 300 470 270 548 268
+      C 636 266 694 306 718 366
+      C 800 382 880 430 936 494
+      C 942 502 936 510 926 510
+      C 850 508 784 522 722 548
+      C 704 604 668 642 628 664
+      C 712 730 830 830 900 1024
+      Z"/>
+
+    <!-- The wing's edge, folded at the shoulder. -->
+    <path d="M 318 760 C 400 820 470 920 500 1024" stroke="#2A3142" stroke-width="12" stroke-linecap="round" fill="none"/>
+    <!-- The beak's seam. -->
+    <path d="M 726 458 C 790 466 850 482 904 500" stroke="#2E3546" stroke-width="12" stroke-linecap="round" fill="none"/>
+    <!-- A thin edge of light along the crown. -->
+    <path d="M 372 300 C 440 292 520 286 590 292" stroke="#2F3749" stroke-width="10" stroke-linecap="round" fill="none"/>
+
+    <!-- The eye: a glowing visor slit, tilted like it's sizing you up. -->
+    <g transform="rotate(-9 592 404)" filter="url(#glow)">
+      <rect x="532" y="386" width="124" height="36" rx="18" fill="#3CF2DE"/>
+    </g>
+    <circle cx="628" cy="398" r="7" fill="#E9FFFC"/>
+  </g>
+</svg>

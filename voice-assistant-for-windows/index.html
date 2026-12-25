@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>A voice assistant for Windows that does things (Cortana alternative) | Corvo</title>
+  <meta name="description" content="Cortana is gone. Nova, the assistant in Corvo, opens apps, arranges windows, sets timers, answers questions and remembers you, with Gemini, ChatGPT, Claude, Groq or a local AI. Free for Windows 10 and 11." />
+  <link rel="canonical" href="https://corvodesktop.com/voice-assistant-for-windows/" />
+  <meta property="og:title" content="A voice assistant for Windows that actually does things" />
+  <meta property="og:description" content="Cortana is gone. Nova, the assistant in Corvo, opens apps, arranges windows, sets timers, answers questions and remembers you, with Gemini, ChatGPT, Claude, Groq or a local AI. Free for Windows 10 and 11." />
+  <meta property="og:image" content="https://corvodesktop.com/img/notch-code.webp" />
+  <meta name="theme-color" content="#FDFAF3" />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="icon" href="/corvo-mark.svg" type="image/svg+xml" />
+  <link rel="preload" href="/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/style.css" />
+  <script>(function(){var h=document.documentElement,t=null;h.classList.add("js");try{t=localStorage.getItem("corvo.theme")}catch(e){}h.dataset.theme=t==="dark"?"dark":"light"})()</script>
+  <script type="module" src="/js/theme.js"></script>
+  <script type="module" src="/js/sound.js"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"Corvo","alternateName":["Corvo Desktop","Corvo app"],"operatingSystem":"Windows 10, Windows 11","applicationCategory":"UtilitiesApplication","url":"https://corvodesktop.com/","downloadUrl":"https://apps.microsoft.com/detail/9N9PFQ05NC8F","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What replaced Cortana on Windows?","acceptedAnswer":{"@type":"Answer","text":"Microsoft retired the Cortana app. Corvo's assistant, Nova, is a free alternative: hold a key and speak, and it opens apps, arranges windows, sets timers and answers questions."}},{"@type":"Question","name":"Does it need an internet connection?","acceptedAnswer":{"@type":"Answer","text":"Simple commands run on your PC. For questions, Nova uses the AI you choose, which can be a local AI on your own PC."}},{"@type":"Question","name":"Is it free?","acceptedAnswer":{"@type":"Answer","text":"Corvo is free on the Microsoft Store. Some AI services charge for their own keys, but Gemini, Groq and local AI can be used for free."}}]}]}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the page</a>
+  <header class="top" id="top">
+    <div class="isle">
+      <div class="isle-row">
+        <a class="brand" href="/" aria-label="Corvo, home"><img src="/corvo-mark.svg" alt="" width="28" height="28" /><span>Corvo</span></a>
+        <nav aria-label="Main"><div>
+          <a href="/features/">Features</a>
+          <a href="/transfer/">Transfer</a>
+          <a href="/reviews/">Reviews</a>
+          <a href="/privacy.html">Privacy</a>
+          <a href="/support/">Support</a>
+        </div></nav>
+        <button class="round snd" id="snd" type="button" aria-pressed="false" aria-label="Music and sounds" title="Music and sounds"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+        <button class="round theme" id="theme" type="button" aria-label="Switch to dark mode">
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7" /></svg>
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2Z" /></svg>
+        </button>
+        <a class="btn small" href="https://apps.microsoft.com/detail/9N9PFQ05NC8F">Get Corvo</a>
+      </div>
+      <div class="says-line" id="live" role="status"><p><i aria-hidden="true"></i><span></span></p></div>
+    </div>
+  </header>
+
+  <main class="doc" id="main">
+    <div class="wrap">
+      <h1>A voice assistant for Windows that actually does things</h1>
+      <p class="lede">Cortana is gone, and typing into a chat window isn't the same. Nova lives in Corvo's notch: hold a key, say what you need, and it happens.</p>
+      <p class="get"><a class="btn" href="https://apps.microsoft.com/detail/9N9PFQ05NC8F">Get it on Microsoft Store</a><span class="note">Free, for Windows 10 and 11. No ads, no account.</span></p>
+      <figure class="screen still"><img class="panel" src="/img/notch-code.webp" alt="Corvo's Code tab: start Claude Code or Codex in a real terminal, or open Cursor, right from the notch" width="1120" height="680" loading="eager" /></figure>
+      <h2>Say it, Nova does it</h2>
+
+      <ul>
+        <li><b>"Open Spotify and put Chrome on the left"</b>: it opens apps and arranges windows.</li>
+        <li><b>"Set a timer for 10 minutes"</b> and <b>"remind me at 6 to call mom"</b>.</li>
+        <li><b>"Turn the volume down"</b>, <b>"turn on dark mode"</b>, <b>"lock the PC"</b>.</li>
+        <li><b>"What's the weather tomorrow?"</b> and any question you'd ask an AI.</li>
+        <li>Your own routines: one phrase that does several things at once.</li>
+      </ul>
+      <h2>Your choice of brain</h2>
+      <p>Nova works with Google Gemini, ChatGPT, Claude or Groq using your own key, or with a local AI running on your PC through Ollama, so nothing has to leave your computer. Everyday commands like opening apps and timers run instantly on your PC without any AI at all.</p>
+      <h2>And assistants that write code</h2>
+      <p>Corvo's Code tab starts Claude Code or Codex in a real terminal right inside the notch, pointed at the project folder you pick, and opens Cursor in one click. Sessions running anywhere else on your PC show up there too, so you can watch what they're doing.</p>
+      <h2>It remembers, if you want it to</h2>
+      <p>Tell Nova what matters to you and it remembers it next time. Everything it remembers stays on your PC, and you can see and delete it in Corvo's settings.</p>
+      <h2>Questions</h2>
+      <div class="faq">
+      <details>
+        <summary>What replaced Cortana on Windows?</summary>
+        <p>Microsoft retired the Cortana app. Corvo's assistant, Nova, is a free alternative: hold a key and speak, and it opens apps, arranges windows, sets timers and answers questions.</p>
+      </details>
+      <details>
+        <summary>Does it need an internet connection?</summary>
+        <p>Simple commands run on your PC. For questions, Nova uses the AI you choose, which can be a local AI on your own PC.</p>
+      </details>
+      <details>
+        <summary>Is it free?</summary>
+        <p>Corvo is free on the Microsoft Store. Some AI services charge for their own keys, but Gemini, Groq and local AI can be used for free.</p>
+      </details>
+      </div>
+      <h2>More about Corvo</h2>
+      <ul>
+        <li><a href="/dynamic-island-for-windows/">A Dynamic Island for Windows</a></li>
+        <li><a href="/notch-for-windows/">A notch for Windows that actually does something</a></li>
+        <li><a href="/spotify-lyrics-on-desktop/">Synced lyrics on your desktop, for any song</a></li>
+        <li><a href="/features/">Everything Corvo does</a></li>
+      </ul>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <a class="brand" href="/"><img src="/corvo-mark.svg" alt="" width="26" height="26" /><span>Corvo</span></a>
+      <nav aria-label="More">
+        <a href="/features/">Everything Corvo does</a>
+        <a href="/dynamic-island-for-windows/">Dynamic Island for Windows</a>
+        <a href="/notch-for-windows/">Notch for Windows</a>
+        <a href="/voice-assistant-for-windows/">Voice assistant</a>
+        <a href="/spotify-lyrics-on-desktop/">Lyrics on desktop</a>
+        <a href="/reviews/">Reviews</a>
+        <a href="/transfer/">Transfer</a>
+        <a href="/privacy.html">Privacy</a>
+        <a href="/support/">Report a problem</a>
+      </nav>
+      <p>Made for Windows, by one person and a crow.</p>
+      <p>Music: <a href="https://soundcloud.com/user-356546060/echoes-in-blue">Echoes in Blue by Tokyo Music Walker</a>, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. It's one of the calm songs built into Corvo.</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Corvo privacy policy</title>
+  <meta name="description" content="What Corvo keeps on your PC, and the few things it sends out, and when." />
+  <meta name="theme-color" content="#FDFAF3" />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="icon" href="/corvo-mark.svg" type="image/svg+xml" />
+  <link rel="preload" href="/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/style.css" />
+  <script>(function(){var h=document.documentElement,t=null;h.classList.add("js");try{t=localStorage.getItem("corvo.theme")}catch(e){}h.dataset.theme=t==="dark"?"dark":"light"})()</script>
+  <script type="module" src="/js/theme.js"></script>
+  <script type="module" src="/js/sound.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the page</a>
+  <header class="top" id="top">
+    <div class="isle">
+      <div class="isle-row">
+        <a class="brand" href="/" aria-label="Corvo, home"><img src="/corvo-mark.svg" alt="" width="28" height="28" /><span>Corvo</span></a>
+        <nav aria-label="Main"><div>
+          <a href="/features/">Features</a>
+          <a href="/transfer/">Transfer</a>
+          <a href="/reviews/">Reviews</a>
+          <a href="/privacy.html" aria-current="page">Privacy</a>
+          <a href="/support/">Support</a>
+        </div></nav>
+        <button class="round snd" id="snd" type="button" aria-pressed="false" aria-label="Music and sounds" title="Music and sounds"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+        <button class="round theme" id="theme" type="button" aria-label="Switch to dark mode">
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7" /></svg>
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2Z" /></svg>
+        </button>
+        <a class="btn small" href="https://apps.microsoft.com/detail/9N9PFQ05NC8F">Get Corvo</a>
+      </div>
+      <div class="says-line" id="live" role="status"><p><i aria-hidden="true"></i><span></span></p></div>
+    </div>
+  </header>
+
+  <main class="doc" id="main">
+    <div class="wrap">
+      <h1>Privacy policy</h1>
+      <p class="updated">Last updated December 25, 2026</p>
+
+      <p>Corvo is a desktop app for Windows. It runs on your PC, and almost everything it does stays there. This page lists everything that does leave your PC, and when. There's no Corvo account. Corvo's own servers are used only for things you choose: Claude credits, reviews and the email list, all below.</p>
+
+      <h2>What stays on your PC</h2>
+      <ul>
+        <li>Your settings, your memories (“remember that…”), your AI keys and your Discord and Spotify logins. Keys, logins and memories are encrypted with your Windows account.</li>
+        <li>What you tell Nova when Corvo first starts: the name you'd like to be called and how you like your answers. Both are optional and are saved as Nova's memories, on your PC. This isn't an account: we never receive them, and you can change or delete them any time in the Nova tab.</li>
+        <li>Your voice, if you haven't added a Groq, ChatGPT or Gemini key. Windows' own speech recognizer turns what you say into text on your PC.</li>
+        <li>Your window layouts. When you save one (“save this layout as coding”), and as you work for “pick up where I left off”, Corvo keeps which apps were open and where their windows were. Not what's in them, never while a game is in front, and only on your PC. You can turn this off in the Nova tab.</li>
+        <li>Corvo's log file, which notes what Nova heard and answered so problems can be looked into. It stays in Corvo's folder on your PC and is only shared if you send it to someone yourself.</li>
+        <li>Pictures of your screen. Corvo only looks at your screen when you ask it to (“what's on my screen”, a summary, “show me how”, highlighting something to explain).</li>
+      </ul>
+
+      <h2>What leaves your PC, and when</h2>
+      <ul>
+        <li><b>Your voice, if you've added a Groq, ChatGPT or Gemini key.</b> Each recording (the few seconds you talk to Nova) is sent with your own key to be turned into text: to Groq if you have a Groq key, otherwise to OpenAI (ChatGPT) or Google (Gemini). If one can't answer, the next one you've added a key for does. Their own privacy policies apply. Corvo doesn't keep the recordings. Without any of these keys, your voice stays on your PC (see above).</li>
+        <li><b>Nova's AI brain, if you pick an online one.</b> With the local one (Ollama) nothing leaves. With Gemini, Groq, OpenRouter, Claude or ChatGPT, the text of your request goes to that company with your own key (if a free one runs out, the next free one you've added a key for answers instead), along with the memories that help answer it (such as the name you asked Nova to call you), plus a picture or text of your screen when you ask about your screen. Their own privacy policies apply.</li>
+        <li><b>Human voices.</b> If you use the human-sounding voices, Nova's answers are sent, with your own key, to the company whose voice speaks them: Google (Gemini voices), Groq (Groq voices) or Microsoft (Azure voices). When one can't speak, the next one you've set up does. Their own privacy policies apply.</li>
+        <li><b>Looking things up.</b> When you ask about news or anything recent, the question is searched on DuckDuckGo or Wikipedia. You can turn this off in the Nova tab. When you ask for a picture, those words are searched on Wikipedia and sometimes Openverse, and if they have nothing good, Google Images opens in your browser.</li>
+        <li><b>Weather.</b> Only the city you picked goes to Open-Meteo, a free weather service.</li>
+        <li><b>Website logos.</b> If you add a website to the quick overlay, only its name (like youtube.com) goes to Google to get its logo.</li>
+        <li><b>Discord and Spotify,</b> only if you connect them, to show your friends, send messages you ask Nova to send, and control your music.</li>
+        <li><b>Transfer.</b> On the same Wi-Fi, files go straight from your PC to your phone. “Anywhere” transfers go directly between the two devices, encrypted; public relay servers only help them find each other and never see the files. If the two can't connect directly (often on mobile data), the transfer doesn't happen.</li>
+        <li><b>Claude credits, if you buy them.</b> Nova's requests to Claude then go through Corvo's server to Anthropic, which answers them. Corvo's server keeps only a scrambled form of your credits key and your balance, not what you asked. Payment is handled by Stripe; Corvo never sees your card. Stripe's and Anthropic's privacy policies apply.</li>
+        <li><b>Reviews, if you post one.</b> When you press Post in Corvo's Rate tab, your stars, your words, the name you typed (if any), Corvo's version and a random number made for this install (so posting again replaces your review) go to Corvo's review server, run on Cloudflare. Reviews may be shown on corvodesktop.com with that name. Nothing else about you is sent. To have yours removed, use the <a href="support/">Report a problem</a> form.</li>
+        <li><b>A message to the developer, if you send one.</b> When you press “send it” on the Home tab, your words, your Discord or email (only if you type it, for a reply) and Corvo's version are emailed to the developer through Web3Forms, which adds your IP address to the email. It's never shown on the website, and is kept only to read it and answer you. To have a message removed, use the <a href="support/">Report a problem</a> form.</li>
+        <li><b>Your email, if you join the email list.</b> When you press “i'm in” in Corvo or on this website, your email address goes to Corvo's server, run on Cloudflare, and to Resend, the service that sends our emails. You get one email asking if it was you, and you're only on the list after you press the button in it. We use the list only to email you about new features and discounts. To stop sign-up spam, the server counts sign-ups by IP address and by a scrambled form of the email; a day's counts are deleted at the next sign-up after that day. Every newsletter has an unsubscribe link. To have your address deleted completely, use the <a href="support/">Report a problem</a> form.</li>
+        <li><b>Updates.</b> Corvo checks GitHub for a new version and downloads it from there.</li>
+        <li><b>First-time downloads.</b> The first time you use them, Corvo downloads voices and, if you choose, Ollama and an AI model, from their official sources. From version 0.5.26, a moving wallpaper is downloaded from Corvo's page on GitHub the first time you pick it.</li>
+      </ul>
+
+      <h2>What Corvo never does</h2>
+      <ul>
+        <li>No analytics, tracking or advertising. Corvo doesn't count what you do and doesn't show ads.</li>
+        <li>No listening in the background. The microphone is only used while you hold the talk key (or right after you tap it), while Nova Mode is open, and for about 4 seconds after Nova answers, so you can follow up without the key. You can turn that last one off in the Nova tab.</li>
+        <li>No selling of your information, and no sharing it beyond the services named on this page.</li>
+      </ul>
+
+      <h2>Deleting your data</h2>
+      <p>Uninstall Corvo and its folders go with it. To delete only Nova's memories, open the Nova tab and use Forget all, or say “forget everything”.</p>
+
+      <h2>Children</h2>
+      <p>Corvo works without giving us any personal information. The email list is only for people 13 or older. If a child under 13 has joined it, tell us with the <a href="support/">Report a problem</a> form and we'll delete the address.</p>
+
+      <h2>Changes</h2>
+      <p>When anything here changes, this page is updated and the "Last updated" date at the top moves with it.</p>
+
+      <h2>If you send us a message</h2>
+      <p>The <a href="support/">Report a problem</a> form on this website sends what you write, the type of message, the Corvo version you give, your browser's name and, only if you add it, your email. It's delivered by email through Web3Forms, which adds your IP address, kept only to answer you and fix the problem, and never shared or sold.</p>
+
+      <h2>Contact</h2>
+      <p>Questions about privacy: use the <a href="support/">Report a problem</a> form, or <a href="https://github.com/corvodesktop/corvo-releases/issues">open an issue on GitHub</a>.</p>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <a class="brand" href="/"><img src="/corvo-mark.svg" alt="" width="26" height="26" /><span>Corvo</span></a>
+      <nav aria-label="More">
+        <a href="/features/">Everything Corvo does</a>
+        <a href="/dynamic-island-for-windows/">Dynamic Island for Windows</a>
+        <a href="/notch-for-windows/">Notch for Windows</a>
+        <a href="/voice-assistant-for-windows/">Voice assistant</a>
+        <a href="/spotify-lyrics-on-desktop/">Lyrics on desktop</a>
+        <a href="/reviews/">Reviews</a>
+        <a href="/transfer/">Transfer</a>
+        <a href="/privacy.html">Privacy</a>
+        <a href="/support/">Report a problem</a>
+      </nav>
+      <p>Made for Windows, by one person and a crow.</p>
+      <p>Music: <a href="https://soundcloud.com/user-356546060/echoes-in-blue">Echoes in Blue by Tokyo Music Walker</a>, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. It's one of the calm songs built into Corvo.</p>
+    </div>
+  </footer>
+</body>
+</html>

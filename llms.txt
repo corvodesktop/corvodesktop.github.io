@@ -1,0 +1,135 @@
+# Corvo
+
+> The Corvo app (Corvo Desktop) is a free notch for Windows, like a Dynamic Island, with an assistant inside. Ask Nova how to do something and it shows you where to click, or does it for you. Also music with lyrics, a game overlay, live wallpapers, widgets and phone file transfer.
+
+For Windows 10 and 11. Get it: https://apps.microsoft.com/detail/9N9PFQ05NC8F
+
+## Nova, the assistant
+
+- Voice assistant: hold a key and talk
+- Show me how: an eagle points at the real button on your screen
+- Do it for me: it clicks the steps itself
+- Opens, closes and arranges apps and windows
+- Answers questions, with live web lookups
+- Finds files by what's inside them
+- Reads and explains your screen, only when you ask
+- Highlight anything to explain or translate it
+- Explains error messages
+- Protocols: one phrase runs a whole routine, also on a schedule
+- Remembers what you tell it
+- Types and clicks by voice in any app
+- Reminders and timers
+- Your choice of AI: Gemini, Groq, Claude, ChatGPT or a local AI
+- Natural voices, nine personalities, five languages
+- Nova Mode: a full-screen orb, hands-free
+- Side chat, if you'd rather type
+
+## The notch
+
+- Music controls with live synced lyrics
+- Clock, weather and calendar
+- Recent apps, one click away
+- Live CPU, GPU and RAM
+- Calls: answer, mute and hang up
+- News headlines by country and topic
+- Search apps, files and the web, and do math
+- Volume, downloads and battery as they change
+- A PowerShell terminal
+- Claude Code and Codex sessions
+- Colors taken from the song's cover
+
+## Quick overlay for games (Alt+Shift+Q)
+
+- Screenshots, area snips and screen recording
+- Volume and mute for each app
+- Mute your mic, and mute or deafen Discord
+- Clipboard history
+- Color picker with a magnifier
+- Timer, stopwatch and a quick note
+- Up to six shortcuts of your own
+
+## Your desktop
+
+- Live and still wallpapers, or your own video
+- Desktop widgets, also on the lock screen
+- Sidebar with toggles, pins, notes, files and clipboard history
+- Taskbar looks
+- Custom mouse cursors
+- Themes and glass looks
+- The Studio: design wallpapers, widgets and themes, no code
+- Built-in calm music
+
+## Phone, friends and focus
+
+- Transfer: files to and from your phone with a QR code, no app needed
+- Discord friends and channels in the notch
+- Send and catch up on Discord by voice
+- Focus timer
+- Quick launcher (Alt+Space)
+- Gaming, Focus and Night modes
+- Lite mode for slower PCs
+
+## Questions
+
+### What is Corvo?
+
+Corvo (also called Corvo Desktop) is a free Windows app that puts a notch at the top of your screen with an assistant called Nova inside. Ask Nova how to do something, and a little eagle shows you where to click on your real screen, or does it for you. The notch also holds your music and lyrics, calls, calendar and news.
+
+### What can Corvo do?
+
+Corvo has a voice assistant that controls your PC, a guide that points at the real buttons on your screen, a notch with music, synced lyrics, calls, news and calendar, a quick overlay for games with screenshots, screen recording, a color picker and volume for each app, live wallpapers, desktop widgets, a sidebar, custom cursors, a Studio for making your own designs, Discord by voice, and file transfer to your phone.
+
+### Is Corvo just a launcher or a notch?
+
+No. The notch is where it lives, but the main part is Nova, the assistant: it can see the window you're using when you ask, show you each step, click for you, run routines you teach it and remember what you tell it. A launcher, an overlay, wallpapers and widgets come with it.
+
+### Is Corvo really free?
+
+Yes. No ads, no account, no trial. You only pay if you choose a paid AI: Claude or ChatGPT with your own key, or Claude credits bought in Corvo. The local AI, the free tiers of Gemini and Groq, and Microsoft's free voices cost nothing.
+
+### Is Corvo on the Microsoft Store?
+
+Yes. Search for Corvo in the Microsoft Store, or open Corvo's Store page. That's where to get it.
+
+### I installed Corvo from GitHub. Will it still update?
+
+No. It keeps working, but new versions only come through the Microsoft Store now. Quit Corvo, uninstall it in Windows' Settings under Apps, then get it from the Store. You may have to set a few things up again.
+
+### Which AI does Nova use?
+
+You pick: Claude, ChatGPT, Gemini, Groq, or Ollama running on your own PC. Switch any time in Corvo's Nova tab. Everyday commands like opening apps, moving windows and setting timers don't need an AI at all, so they happen right away.
+
+### Can I make my own voice commands?
+
+Yes, with Protocols. Say “When I say stream mode, open OBS, Discord and Spotify”, and from then on “stream mode” runs every step. A protocol can also run by itself at a set time, every day or on weekdays.
+
+### Does Nova remember things?
+
+Yes. Tell it “remember my brother's name is Ali” and ask later. Memories stay on your PC, encrypted with your Windows account, and you can see and delete every one.
+
+### What does my PC need?
+
+Windows 10 or 11 and a microphone. That's it. If you choose the AI that runs on your own PC, an NVIDIA graphics card makes it much faster, but Corvo works without one.
+
+### Can I change the talk key?
+
+Yes, in Corvo's Nova tab. It's Left Ctrl at first: hold it, talk, let go. Shortcuts like Ctrl+C keep working as before.
+
+### Will it slow down my games?
+
+No. When a game is in front, Corvo pauses its wallpaper, hides its widgets and hands the graphics card's memory back to the game.
+
+### Do I need an app on my phone for Transfer?
+
+No. Scan the code and Transfer opens in your phone's browser. You can add it to your home screen if you use it a lot.
+
+### Which languages does Nova understand?
+
+English, Hindi, Spanish, French and Chinese. Pick yours in the Nova tab.
+
+## Pages
+
+- [Everything Corvo does](https://corvodesktop.com/features/)
+- [Privacy](https://corvodesktop.com/privacy.html)
+- [Transfer](https://corvodesktop.com/transfer/)
+- [Support](https://corvodesktop.com/support/)
